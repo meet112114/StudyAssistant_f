@@ -171,25 +171,34 @@ const AdminDashboard = () => {
     }
   };
 
-  const handleGenerateSummary = async (resId) => {
+  const handleGenerateSummary = async (resId, hasSummary = false) => {
     if (generatingSummaries[resId]) return;
-    
+
+    const confirmMessage = hasSummary
+      ? 'This will regenerate and replace the existing summary. Continue?'
+      : 'Generate summary for this resource?';
+    if (!window.confirm(confirmMessage)) return;
+
+    const summaryEndpoint = hasSummary
+      ? `/resource/item/${resId}/summary/regenerate`
+      : `/resource/item/${resId}/summary`;
+
     setGeneratingSummaries(prev => ({ ...prev, [resId]: true }));
     try {
-      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/resource/item/${resId}/summary`, {
+      const res = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}${summaryEndpoint}`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
       });
       const data = await res.json();
       if (res.ok) {
-        alert(data.message || 'Summary generated successfully!');
+        alert(data.message || (hasSummary ? 'Summary regenerated successfully!' : 'Summary generated successfully!'));
         refreshSubjectsAndPacks();
       } else {
-        alert(data.message || 'Failed to generate summary');
+        alert(data.message || (hasSummary ? 'Failed to regenerate summary' : 'Failed to generate summary'));
       }
     } catch (err) {
       console.error(err);
-      alert('Network error generating summary');
+      alert(hasSummary ? 'Network error regenerating summary' : 'Network error generating summary');
     } finally {
       setGeneratingSummaries(prev => ({ ...prev, [resId]: false }));
     }
@@ -623,11 +632,11 @@ const AdminDashboard = () => {
                                           ⏳ Processing…
                                         </button>
                                       ) : res.hasSummary ? (
-                                        <span className="rp-status-badge rp-status-success" title="Summary Created">
-                                          🟢 Summary Ready
-                                        </span>
+                                        <button className="rp-btn-sm rp-btn-primary" onClick={() => handleGenerateSummary(res._id, true)} title="Regenerate Summary">
+                                          🔄 Regen Summary
+                                        </button>
                                       ) : (
-                                        <button className="rp-btn-sm rp-btn-primary" onClick={() => handleGenerateSummary(res._id)} title="Generate Summary">
+                                        <button className="rp-btn-sm rp-btn-primary" onClick={() => handleGenerateSummary(res._id, false)} title="Generate Summary">
                                           ✨ Gen Summary
                                         </button>
                                       )}
