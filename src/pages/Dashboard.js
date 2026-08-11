@@ -1,6 +1,7 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
+import GuestResourcesPanel from '../components/GuestResourcesPanel';
 import './Dashboard.css';
 
 const Dashboard = () => {
@@ -64,6 +65,11 @@ const Dashboard = () => {
           </Link>
         </div>
       </div>
+
+      {/* Public resources shown below dashboard */}
+      <section className="dashboard-public-resources">
+        <GuestResourcesPanel />
+      </section>
     </div>
   );
 };
