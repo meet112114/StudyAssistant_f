@@ -12,6 +12,7 @@ export default function GuestResourcesPanel() {
   const [summaryResource, setSummaryResource] = useState(null);
   const [summaryContent, setSummaryContent] = useState(null);
   const [loadingSummary, setLoadingSummary] = useState(false);
+  const [semesterFilter, setSemesterFilter] = useState('All');
 
   useEffect(() => {
     const fetchSubjects = async () => {
@@ -69,78 +70,105 @@ export default function GuestResourcesPanel() {
       <p className="muted">Publicly visible subject resources — useful for quick previews</p>
 
       {loading ? (
-        <div className="guest-loading">Loading resources…</div>
+        <div className="guest-loading">
+          <div className="spinner"></div>
+          <p>Loading MCA subjects...</p>
+        </div>
       ) : subjects.length === 0 ? (
         <div className="no-subjects-card">No public subjects found.</div>
       ) : (
-        <div className="subjects-grid">
-          {subjects.map(subject => {
-            const expanded = expandedSubjectId === subject._id;
-            const resourceCount = subject.resources ? subject.resources.length : 0;
-            return (
-              <div key={subject._id} className={`guest-subject-card ${expanded ? 'expanded' : ''}`}>
-                <div
-                  className="subject-card-header"
-                  onClick={() => handleToggleSubject(subject._id)}
+        <>
+          {/* Semester filter (matches Guest Dashboard) */}
+          <div className="guest-controls">
+            <div className="semester-tabs">
+              <button
+                className={`sem-tab ${semesterFilter === 'All' ? 'active' : ''}`}
+                onClick={() => setSemesterFilter('All')}
+              >
+                All
+              </button>
+              {Array.from(new Set(subjects.map(s => s.semester || 'Unknown'))).map(sem => (
+                <button
+                  key={sem}
+                  className={`sem-tab ${semesterFilter === sem ? 'active' : ''}`}
+                  onClick={() => setSemesterFilter(sem)}
                 >
-                  <div className="subject-header-info">
-                    <span className="sem-badge">{subject.semester || 'MCA Sem 1'}</span>
-                    <h2>{subject.name}</h2>
-                    <span className="resource-count">📖 {resourceCount} {resourceCount === 1 ? 'Resource' : 'Resources'}</span>
-                  </div>
-                  <button className="expand-toggle-btn">{expanded ? '▲ Hide' : '▼ View Files'}</button>
-                </div>
+                  {sem}
+                </button>
+              ))}
+            </div>
+          </div>
 
-                {expanded && (
-                  <div className="subject-resources-container">
-                    {resourceCount === 0 ? (
-                      <p className="empty-resources-msg">No PDF or study material attached to this subject yet.</p>
-                    ) : (
-                      <div className="guest-resource-list">
-                        {subject.resources.map((res) => {
-                          const fileUrl = res.url && res.url.startsWith('http') ? res.url : `${API_BASE}${res.url}`;
-                          return (
-                            <div key={res._id} className="guest-resource-item">
-                              <div className="res-file-details">
-                                <span className="res-type-icon">{res.type === 'pdf' ? '📕' : res.type === 'docx' ? '📘' : '📄'}</span>
-                                <div className="res-name-block">
-                                  <span className="res-filename">{res.name}</span>
-                                  <span className="res-meta">{res.size ? (res.size/1024).toFixed(1) : '0.0'} KB • {res.type?.toUpperCase()}</span>
+          <div className="subjects-grid">
+            {subjects
+              .filter(s => semesterFilter === 'All' || (s.semester || 'Unknown') === semesterFilter)
+              .map(subject => {
+                const expanded = expandedSubjectId === subject._id;
+                const resourceCount = subject.resources ? subject.resources.length : 0;
+                return (
+                  <div key={subject._id} className={`guest-subject-card ${expanded ? 'expanded' : ''}`}>
+                    <div
+                      className="subject-card-header"
+                      onClick={() => handleToggleSubject(subject._id)}
+                    >
+                      <div className="subject-header-info">
+                        <span className="sem-badge">{subject.semester || 'MCA Sem 1'}</span>
+                        <h2>{subject.name}</h2>
+                        <span className="resource-count">📖 {resourceCount} {resourceCount === 1 ? 'Resource' : 'Resources'}</span>
+                      </div>
+                      <button className="expand-toggle-btn">{expanded ? '▲ Hide' : '▼ View Files'}</button>
+                    </div>
+
+                    {expanded && (
+                      <div className="subject-resources-container">
+                        {resourceCount === 0 ? (
+                          <p className="empty-resources-msg">No PDF or study material attached to this subject yet.</p>
+                        ) : (
+                          <div className="guest-resource-list">
+                            {subject.resources.map((res) => {
+                              return (
+                                <div key={res._id} className="guest-resource-item">
+                                  <div className="res-file-details">
+                                    <span className="res-type-icon">{res.type === 'pdf' ? '📕' : res.type === 'docx' ? '📘' : '📄'}</span>
+                                    <div className="res-name-block">
+                                      <span className="res-filename">{res.name}</span>
+                                      <span className="res-meta">{res.size ? (res.size/1024).toFixed(1) : '0.0'} KB • {res.type?.toUpperCase()}</span>
+                                    </div>
+                                  </div>
+
+                                  <div className="res-action-buttons">
+                                    <button
+                                      className="btn-action view-pdf-btn"
+                                      onClick={() => openDocument(res)}
+                                    >
+                                      📖 View Document
+                                    </button>
+
+                                    {res.hasSummary ? (
+                                      <button
+                                        className="btn-action view-summary-btn"
+                                        onClick={() => openSummary(res)}
+                                      >
+                                        ✨ AI Summary
+                                      </button>
+                                    ) : (
+                                      <button className="btn-action view-summary-btn" disabled title="Summary not generated">
+                                        🔒 Summary Locked
+                                      </button>
+                                    )}
+                                  </div>
                                 </div>
-                              </div>
-
-                              <div className="res-action-buttons">
-                                <button
-                                  className="btn-action view-pdf-btn"
-                                  onClick={() => openDocument(res)}
-                                >
-                                  📖 View Document
-                                </button>
-
-                                {res.hasSummary ? (
-                                  <button
-                                    className="btn-action view-summary-btn"
-                                    onClick={() => openSummary(res)}
-                                  >
-                                    ✨ AI Summary
-                                  </button>
-                                ) : (
-                                  <button className="btn-action view-summary-btn" disabled title="Summary not generated">
-                                    🔒 Summary Locked
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-                          );
-                        })}
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                );
+              })}
+          </div>
+        </>
       )}
 
       {/* Summary modal */}
@@ -157,7 +185,10 @@ export default function GuestResourcesPanel() {
 
             <div className="modal-body summary-body">
               {loadingSummary ? (
-                <div className="summary-loading">Generating/fetching AI summary for this document...</div>
+                <div className="summary-loading">
+                  <div className="spinner"></div>
+                  <p>Generating/fetching AI summary for this document...</p>
+                </div>
               ) : (
                 <div className="markdown-content">
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>

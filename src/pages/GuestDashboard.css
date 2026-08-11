@@ -1,5 +1,17 @@
 /* GuestDashboard.css */
 
+.guest-dashboard,
+.guest-resources-panel {
+  --bg-primary: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-tab: #f1f5f9;
+  --bg-hover: #f8fafc;
+  --border-color: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+}
+
 .guest-dashboard {
   min-height: 100vh;
   background: var(--bg-primary, #f8fafc);
@@ -623,7 +635,8 @@
 }
 
 /* ── Dark Mode Adaptations ── */
-[data-theme='dark'] .guest-dashboard {
+[data-theme='dark'] .guest-dashboard,
+[data-theme='dark'] .guest-resources-panel {
   --bg-primary: #0f172a;
   --bg-card: #1e293b;
   --bg-subtle: #0f172a;
