@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { trackEvent } from '../analytics';
 import './Register.css';
 
 const Register = () => {
@@ -22,6 +23,9 @@ const Register = () => {
       const data = await response.json();
       if (response.ok) {
         await login(data.user, data.token);
+        trackEvent('register_success', {
+          has_roll_number: Boolean(rollNumber.trim()),
+        });
         navigate('/dashboard');
       } else {
         alert(data.message || 'Registration failed');

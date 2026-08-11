@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { trackEvent } from '../analytics';
 import './Login.css';
 
 const Login = () => {
@@ -20,6 +21,9 @@ const Login = () => {
       const data = await response.json();
       if (response.ok) {
         await login(data.user, data.token);
+        trackEvent('login_success', {
+          role: data.user?.role || 'student',
+        });
         if (data.user.role === 'admin') {
           navigate('/admin');
         } else {

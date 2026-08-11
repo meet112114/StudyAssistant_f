@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { trackEvent } from "../analytics";
 import "./GuestDashboard.css";
 
 const SEMESTERS = ["MCA Sem 1", "MCA Sem 2", "MCA Sem 3", "MCA Sem 4"];
@@ -44,6 +45,39 @@ export default function GuestDashboard() {
     fetchSubjects();
   }, []);
 
+  const handleSemesterSelect = (semester) => {
+    if (semester !== selectedSemester) {
+      trackEvent("guest_semester_change", { semester });
+    }
+    setSelectedSemester(semester);
+  };
+
+  const handleSubjectToggle = (subjectId, isExpanded, semester) => {
+    const nextExpanded = !isExpanded;
+    setExpandedSubjectId(isExpanded ? null : subjectId);
+    trackEvent("guest_subject_expand", {
+      subject_id: subjectId,
+      semester: semester || "MCA Sem 1",
+      expanded: nextExpanded,
+    });
+  };
+
+  const handleViewDocument = (resource, fileUrl) => {
+    trackEvent("guest_document_view", {
+      resource_id: resource._id,
+      resource_type: resource.type,
+    });
+    setActivePdfResource({ ...resource, fullUrl: fileUrl });
+  };
+
+  const handleOpenSummaryTracked = (resource) => {
+    trackEvent("guest_summary_open", {
+      resource_id: resource._id,
+      resource_type: resource.type,
+    });
+    handleOpenSummary(resource);
+  };
+
   const handleOpenSummary = async (resource) => {
     setSummaryResource(resource);
     setSummaryContent(null);
@@ -77,10 +111,18 @@ export default function GuestDashboard() {
         <div className="hero-badge">🎓 Guest Access Portal</div>
         <h1>MCA Study Hub</h1>
         <div className="hero-cta-buttons">
-          <Link to="/login" className="btn-primary">
+          <Link
+            to="/login"
+            className="btn-primary"
+            onClick={() => trackEvent("guest_cta_click", { cta: "login" })}
+          >
             Sign In
           </Link>
-          <Link to="/register" className="btn-secondary">
+          <Link
+            to="/register"
+            className="btn-secondary"
+            onClick={() => trackEvent("guest_cta_click", { cta: "register" })}
+          >
             Create Free Account
           </Link>
         </div>
@@ -96,7 +138,7 @@ export default function GuestDashboard() {
               <button
                 key={sem}
                 className={`sem-tab ${selectedSemester === sem ? "active" : ""}`}
-                onClick={() => setSelectedSemester(sem)}
+                onClick={() => handleSemesterSelect(sem)}
               >
                 {sem}
               </button>
@@ -140,7 +182,7 @@ export default function GuestDashboard() {
                   <div
                     className="subject-card-header"
                     onClick={() =>
-                      setExpandedSubjectId(isExpanded ? null : subject._id)
+                      handleSubjectToggle(subject._id, isExpanded, subject.semester)
                     }
                   >
                     <div className="subject-header-info">
@@ -189,7 +231,7 @@ export default function GuestDashboard() {
                                   {/* View PDF Button */}
                                   <button
                                     className="btn-action view-pdf-btn"
-                                    onClick={() => setActivePdfResource({ ...res, fullUrl: fileUrl })}
+                                    onClick={() => handleViewDocument(res, fileUrl)}
                                   >
                                     📖 View Document
                                   </button>
@@ -198,7 +240,7 @@ export default function GuestDashboard() {
                                   {res.hasSummary ? (
                                     <button
                                       className="btn-action view-summary-btn"
-                                      onClick={() => handleOpenSummary(res)}
+                                      onClick={() => handleOpenSummaryTracked(res)}
                                     >
                                       ✨ AI Summary
                                     </button>

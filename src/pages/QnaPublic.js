@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { trackEvent } from '../analytics';
 import './QnaPublic.css';
 
 const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
@@ -53,6 +54,10 @@ export const QnaPublicViewer = () => {
   const [expanded, setExp]  = useState({});
   const [downloading, setDownloading] = useState(false);
   const [expandAll, setExpandAll] = useState(false);
+
+  useEffect(() => {
+    trackEvent('qna_public_open', { set_id: id });
+  }, [id]);
 
   useEffect(() => {
     fetch(`${API}/qna/public/${id}`)
@@ -222,6 +227,10 @@ export const QnaDiscoverPage = () => {
   const [query, setQuery]   = useState('');
 
   useEffect(() => {
+    trackEvent('qna_discover_open');
+  }, []);
+
+  useEffect(() => {
     setLoad(true);
     const url = `${API}/qna/public${query ? `?search=${encodeURIComponent(query)}` : ''}`;
     fetch(url)
@@ -233,6 +242,9 @@ export const QnaDiscoverPage = () => {
 
   const handleSearch = (e) => {
     e.preventDefault();
+    trackEvent('qna_discover_search', {
+      query_length: search.trim().length,
+    });
     setQuery(search);
   };
 

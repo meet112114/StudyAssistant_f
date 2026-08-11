@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -14,6 +14,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import ResourcePacks from './pages/ResourcePacks';
 import GuestDashboard from "./pages/GuestDashboard";
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { initAnalytics, trackPageView } from './analytics';
 import './App.css';
 
 const ProtectedRoute = ({ children }) => {
@@ -37,8 +38,22 @@ const UserRoute = ({ children }) => {
   return children;
 };
 
+const RouteAnalyticsTracker = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    trackPageView(`${location.pathname}${location.search}`);
+  }, [location.pathname, location.search]);
+
+  return null;
+};
+
 function AppContent() {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
 
   useEffect(() => {
     // Wake up backend on initial load
@@ -60,6 +75,7 @@ function AppContent() {
 
   return (
     <Router>
+      <RouteAnalyticsTracker />
       {user && <Navbar toggleTheme={toggleTheme} theme={theme} />}
       {!user && (
         <div className="guest-header">

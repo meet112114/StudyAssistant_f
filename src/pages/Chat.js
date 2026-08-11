@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { trackEvent } from '../analytics';
 import './Chat.css';
 
 const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
@@ -306,6 +307,10 @@ const Chat = () => {
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
+
+  useEffect(() => {
+    trackEvent('chat_page_open');
+  }, []);
 
   // Fetch all subjects + resources
   useEffect(() => {
