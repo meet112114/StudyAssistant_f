@@ -13,6 +13,7 @@ import { QnaPublicViewer, QnaDiscoverPage } from './pages/QnaPublic';
 import AdminDashboard from './pages/AdminDashboard';
 import ResourcePacks from './pages/ResourcePacks';
 import GuestDashboard from "./pages/GuestDashboard";
+import StaticFiles from './pages/StaticFiles';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { initAnalytics, trackPageView } from './analytics';
 import './App.css';
@@ -121,6 +122,9 @@ function AppContent() {
         {/* Public QnA routes — no auth required */}
         <Route path="/qna/discover" element={<QnaDiscoverPage />} />
         <Route path="/qna/public/:id" element={<QnaPublicViewer />} />
+
+        {/* Public Static Files route */}
+        <Route path="/files" element={<div className="main-content"><StaticFiles /></div>} />
 
         {/* Admin Route */}
         <Route

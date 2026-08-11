@@ -60,10 +60,14 @@ const Navbar = ({ toggleTheme, theme }) => {
               <li><Link to="/subjects" className={isActive("/subjects")}>Subjects</Link></li>
               <li><Link to="/chat" className={isActive("/chat")}>Chat</Link></li>
               <li><Link to="/qna" className={isActive("/qna")}>QnA</Link></li>
+              <li><Link to="/files" className={isActive("/files")}>Files</Link></li>
             </>
           )}
           {user?.role === 'admin' && (
-            <li><Link to="/admin" className={isActive("/admin")} style={{ color: 'var(--primary-color)' }}>⚙️ Admin Panel</Link></li>
+            <>
+              <li><Link to="/admin" className={isActive("/admin")} style={{ color: 'var(--primary-color)' }}>⚙️ Admin Panel</Link></li>
+              <li><Link to="/files" className={isActive("/files")}>📁 Static Files</Link></li>
+            </>
           )}
         </ul>
 
@@ -152,12 +156,20 @@ const Navbar = ({ toggleTheme, theme }) => {
                 <Link to="/qna" className={`mobile-menu-link ${isActive("/qna")}`} onClick={closeMenu}>
                   📋 QnA Sets
                 </Link>
+                <Link to="/files" className={`mobile-menu-link ${isActive("/files")}`} onClick={closeMenu}>
+                  📁 Study Files
+                </Link>
               </>
             )}
             {user?.role === 'admin' && (
-              <Link to="/admin" className={`mobile-menu-link ${isActive("/admin")}`} onClick={closeMenu} style={{ color: 'var(--primary-color)' }}>
-                ⚙️ Admin Panel
-              </Link>
+              <>
+                <Link to="/admin" className={`mobile-menu-link ${isActive("/admin")}`} onClick={closeMenu} style={{ color: 'var(--primary-color)' }}>
+                  ⚙️ Admin Panel
+                </Link>
+                <Link to="/files" className={`mobile-menu-link ${isActive("/files")}`} onClick={closeMenu}>
+                  📁 Static Files
+                </Link>
+              </>
             )}
 
             <div className="mobile-menu-divider" />

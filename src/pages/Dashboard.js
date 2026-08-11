@@ -14,6 +14,18 @@ const Dashboard = () => {
         <p>Welcome back, {user?.name || user?.email}!</p>
       </div>
       
+      {/* Static Files Info Banner */}
+      <div className="dashboard-static-files-banner">
+        <div className="banner-icon">📁</div>
+        <div className="banner-content">
+          <h3>Syllabus & Course Files Library</h3>
+          <p>Access subject syllabi, MCA semester folders, and official course documents directly.</p>
+        </div>
+        <Link to="/files" className="banner-link-btn">
+          Browse Files →
+        </Link>
+      </div>
+      
       <div className="dashboard-stats">
         <div className="stat-card">
           <div className="stat-icon subjects-icon">📚</div>

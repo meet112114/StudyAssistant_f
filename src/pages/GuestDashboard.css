@@ -912,3 +912,106 @@
   }
 }
 
+/* ── Guest Static Files Info Banner ── */
+.guest-static-files-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 1rem;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.guest-static-files-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.1);
+  border-color: #c7d2fe;
+}
+
+[data-theme='dark'] .guest-static-files-banner {
+  background: #1e1b4b;
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] .guest-static-files-banner:hover {
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.3);
+}
+
+.guest-static-files-banner .banner-icon {
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tab, #f1f5f9);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color, #e2e8f0);
+}
+
+[data-theme='dark'] .guest-static-files-banner .banner-icon {
+  background: #312e81;
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.guest-static-files-banner .banner-content {
+  flex: 1;
+}
+
+.guest-static-files-banner .banner-content h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+}
+
+[data-theme='dark'] .guest-static-files-banner .banner-content h3 {
+  color: #ffffff;
+}
+
+.guest-static-files-banner .banner-content p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted, #64748b);
+}
+
+[data-theme='dark'] .guest-static-files-banner .banner-content p {
+  color: #c7d2fe;
+}
+
+.guest-static-files-banner .banner-link-btn {
+  background: #6366f1;
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+}
+
+.guest-static-files-banner .banner-link-btn:hover {
+  background: #4f46e5;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+}
+
+@media (max-width: 768px) {
+  .guest-static-files-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+  .guest-static-files-banner .banner-link-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+

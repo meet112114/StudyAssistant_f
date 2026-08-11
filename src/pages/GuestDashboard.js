@@ -130,6 +130,18 @@ export default function GuestDashboard() {
 
       {/* Main Content Area */}
       <div className="guest-main-container">
+        {/* Static Files Explorer Navigation Card */}
+        <div className="guest-static-files-banner">
+          <div className="banner-icon">📁</div>
+          <div className="banner-content">
+            <h3>Syllabus & Course Files Library</h3>
+            <p>Access and download MCA syllabi, semester reference files, and college notices without an account.</p>
+          </div>
+          <Link to="/files" className="banner-link-btn" onClick={() => trackEvent("guest_static_files_click")}>
+            Browse Files →
+          </Link>
+        </div>
+
         {/* Navigation & Controls Header */}
         <div className="guest-controls">
           {/* Semester Tabs */}

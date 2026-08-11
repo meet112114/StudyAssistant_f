@@ -244,3 +244,81 @@
   font-size: 0.95rem;
 }
 
+/* ── Static Files Info Banner ── */
+.dashboard-static-files-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, var(--bg-elevated), var(--primary-subtle));
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: -1rem;
+}
+
+.dashboard-static-files-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+  border-color: var(--primary-color);
+}
+
+.dashboard-static-files-banner .banner-icon {
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+}
+
+.dashboard-static-files-banner .banner-content {
+  flex: 1;
+}
+
+.dashboard-static-files-banner .banner-content h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.dashboard-static-files-banner .banner-content p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.dashboard-static-files-banner .banner-link-btn {
+  background: var(--primary-color);
+  color: var(--primary-text);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.dashboard-static-files-banner .banner-link-btn:hover {
+  background: var(--primary-hover);
+  box-shadow: var(--shadow-glow);
+}
+
+@media (max-width: 768px) {
+  .dashboard-static-files-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+    gap: 1.5rem;
+  }
+  .dashboard-static-files-banner .banner-link-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
